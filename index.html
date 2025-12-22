@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FindText Pro — Aqlli Tahrirlash</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="background-blobs"></div>
+  
+  <main class="wrap">
+    <header class="header">
+      <div class="logo-area">
+        <span class="logo-icon">🔎</span>
+        <div>
+          <h1>FindText <span class="pro-badge">PRO</span></h1>
+          <p class="tag">Muhammadali tomonidan yaratilgan matn tahlilchisi</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section class="card panel">
+        <div class="card-header">
+          <i class="fa-solid fa-pen-to-square"></i> Matn kiritish
+        </div>
+        <textarea id="textInput" placeholder="Matningizni shu yerga kiriting yoki nusxalab qo'ying..."></textarea>
+        
+        <div class="stats-bar" id="statsBar">
+          <span>Belgilar: <b id="charCount">0</b></span>
+          <span>So'zlar: <b id="wordCount">0</b></span>
+        </div>
+
+        <div class="search-box">
+          <div class="input-group">
+            <input id="searchWord" type="text" placeholder="Qidirilayotgan so'z..." />
+            <select id="matchMode">
+              <option value="substring">Oddiy</option>
+              <option value="whole">To'liq</option>
+              <option value="regex">RegExp</option>
+            </select>
+          </div>
+          
+          <div class="replace-group" id="replaceGroup">
+            <input id="replaceWord" type="text" placeholder="Yangi so'z bilan almashtirish..." />
+            <button id="replaceBtn" class="btn action-btn">Almashtirish</button>
+          </div>
+
+          <div class="button-row">
+            <button id="searchBtn" class="btn primary-btn"><i class="fa-solid fa-magnifying-glass"></i> Qidirish</button>
+            <button id="clearBtn" class="btn danger-btn"><i class="fa-solid fa-trash-can"></i> Tozalash</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card preview">
+        <div class="card-header">
+          <i class="fa-solid fa-square-poll-vertical"></i> Natija va Tahlil
+        </div>
+        
+        <div id="info" class="info-msg"></div>
+
+        <div class="result-container">
+          <div id="resultPreview" class="resultPreview"></div>
+          <button id="copyBtn" class="copy-fab" title="Nusxa olish">
+            <i class="fa-solid fa-copy"></i>
+          </button>
+        </div>
+
+        <div class="occ-wrapper">
+          <p class="small-title">Topilgan joylar:</p>
+          <ul id="occurrences" class="occurrences"></ul>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>© 2025 • FindText Loyihasi • <span class="author">Muhammadali</span></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
